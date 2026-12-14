@@ -300,8 +300,15 @@
         let cleanup = null;
 
         const run = () => {
-          if (window.__initKnight) {
+          if (!window.__initKnight) return;
+          /* If the browser cannot run WebGL (graphics acceleration off,
+             old GPU, remote desktop), skip the 3D piece instead of
+             letting the error blank the whole page. */
+          try {
             cleanup = window.__initKnight(canvas);
+          } catch (err) {
+            console.warn('3D hero disabled: WebGL unavailable.', err);
+            canvas.style.display = 'none';
           }
         };
 
